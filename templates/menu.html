@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Menu — Little Lemon{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Our Menu</h1>
+    <p>Fresh, seasonal Mediterranean dishes made from scratch daily.</p>
+</section>
+
+<section class="menu-section">
+    {% regroup menu_items by category as categories %}
+    {% for category in categories %}
+    <div class="menu-category">
+        <h2 class="category-title">{{ category.grouper|default:"Dishes" }}</h2>
+        <div class="menu-grid">
+            {% for item in category.list %}
+            <div class="menu-item-card">
+                {% if item.image %}
+                <img src="{{ item.image.url }}" alt="{{ item.title }}" class="menu-img" />
+                {% else %}
+                <div class="menu-img-placeholder">🍽</div>
+                {% endif %}
+                <div class="menu-item-body">
+                    <div class="menu-title-row">
+                        <h3>{{ item.title }}</h3>
+                        <span class="price">${{ item.price }}</span>
+                    </div>
+                    {% if item.description %}
+                    <p class="menu-description">{{ item.description }}</p>
+                    {% endif %}
+                    <span class="availability {% if item.inventory > 0 %}in-stock{% else %}out-of-stock{% endif %}">
+                        {% if item.inventory > 0 %}Available{% else %}Sold out{% endif %}
+                    </span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% empty %}
+    <p class="empty-msg">Our menu is being updated. Please check back soon!</p>
+    {% endfor %}
+</section>
+{% endblock %}

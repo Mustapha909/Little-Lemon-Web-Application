@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Little Lemon{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="nav-logo">🍋</span>
+            <a href="/" class="brand-name">Little Lemon</a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/menu/">Menu</a></li>
+            <li><a href="/booking/">Reservations</a></li>
+        </ul>
+    </nav>
+
+    <!-- Page content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <span class="nav-logo">🍋</span>
+                <strong>Little Lemon</strong>
+                <p>A family-owned Mediterranean restaurant.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Doorstep</h4>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/about/">About</a></li>
+                    <li><a href="/menu/">Menu</a></li>
+                    <li><a href="/booking/">Reservations</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact</h4>
+                <p>123 Lemon Street, Chicago, IL</p>
+                <p>+1 (312) 555-0199</p>
+                <p>hello@littlelemon.com</p>
+            </div>
+        </div>
+        <p class="footer-copy">&copy; 2026 Little Lemon. All rights reserved.</p>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

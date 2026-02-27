@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Little Lemon — Home{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h1 class="hero-title">Little Lemon</h1>
+        <h2 class="hero-subtitle">Chicago</h2>
+        <p class="hero-description">
+            We are a family-owned Mediterranean restaurant, focused on traditional
+            recipes served with a modern twist.
+        </p>
+        <a href="/booking/" class="btn btn-primary">Reserve a Table</a>
+    </div>
+    <div class="hero-image">
+        <img src="/static/images/hero.jpg" alt="Restaurant food" onerror="this.style.display='none'" />
+    </div>
+</section>
+
+<!-- Featured Menu Section -->
+<section class="specials">
+    <div class="section-header">
+        <h2>This Week's Specials</h2>
+        <a href="/menu/" class="btn btn-secondary">Online Menu</a>
+    </div>
+    <div class="specials-grid">
+        {% for item in menu_items %}
+        <div class="card">
+            {% if item.image %}
+            <img src="{{ item.image.url }}" alt="{{ item.title }}" class="card-img" />
+            {% else %}
+            <div class="card-img-placeholder">🍽</div>
+            {% endif %}
+            <div class="card-body">
+                <div class="card-title-row">
+                    <h3>{{ item.title }}</h3>
+                    <span class="price">${{ item.price }}</span>
+                </div>
+                <p>{{ item.description|default:"A delicious Mediterranean dish." }}</p>
+                <a href="/menu/" class="order-link">Order a delivery &rarr;</a>
+            </div>
+        </div>
+        {% empty %}
+        <p class="empty-msg">Check back soon — new specials added weekly!</p>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials">
+    <h2>What Our Customers Say</h2>
+    <div class="testimonials-grid">
+        <div class="testimonial">
+            <div class="stars">★★★★★</div>
+            <p>"The lemon risotto is absolutely divine. We come back every week!"</p>
+            <strong>— Sarah M.</strong>
+        </div>
+        <div class="testimonial">
+            <div class="stars">★★★★★</div>
+            <p>"Best Mediterranean food in Chicago. The atmosphere is wonderful."</p>
+            <strong>— James T.</strong>
+        </div>
+        <div class="testimonial">
+            <div class="stars">★★★★☆</div>
+            <p>"Fresh ingredients, friendly staff, and great value for money."</p>
+            <strong>— Priya K.</strong>
+        </div>
+    </div>
+</section>
+{% endblock %}
